@@ -166,6 +166,7 @@ function renderPlay(st) {
   $('phase-reveal').hidden = st.phase !== 'reveal';
   $('phase-final').hidden = st.phase !== 'final';
   $('clock').textContent = st.phase === 'picking' || st.phase === 'reveal' ? '—' : '';
+  document.querySelector('.progress').hidden = st.phase === 'final';
 
   if (st.phase === 'picking') renderPick(st);
   if (st.phase === 'reveal') renderReveal(st);
@@ -262,8 +263,9 @@ function renderFinal(st) {
       ? tied.map((p) => p.name).join(' and ')
       : top.name
     : 'Nobody';
+  const field = st.players.length;
   $('final-line').textContent = top
-    ? `${top.points} ${top.points === 1 ? 'point' : 'points'} over ${st.rounds} rounds, from ${st.counts.players} ${st.counts.players === 1 ? 'player' : 'players'}.`
+    ? `${top.points} ${top.points === 1 ? 'point' : 'points'} over ${st.rounds} rounds, from ${field} ${field === 1 ? 'player' : 'players'}.`
     : '';
   $('final-standings').replaceChildren(...ledgerRows(st, 40));
 
